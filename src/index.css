@@ -1,0 +1,168 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-bg-primary: #060A18;
+  --color-bg-secondary: #0B1228;
+  --color-bg-card: #0D1535;
+  --color-bg-card-hover: #111C42;
+  --color-bg-cta-section: #071030;
+
+  --color-blue-primary: #1A6BFF;
+  --color-blue-bright: #3D8BFF;
+  --color-blue-subtle: rgba(26, 107, 255, 0.12);
+  --color-blue-border: rgba(26, 107, 255, 0.25);
+
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #A8B8D0;
+  --color-text-muted: #5C7090;
+  --color-text-blue: #5A9FFF;
+
+  --color-border-subtle: rgba(255, 255, 255, 0.06);
+  --color-border-card: rgba(26, 107, 255, 0.18);
+  --color-border-focus: rgba(26, 107, 255, 0.6);
+
+  --font-sans: 'Inter', sans-serif;
+  --font-heading: 'Plus Jakarta Sans', sans-serif;
+
+  --animate-marquee: marquee 20s linear infinite;
+  --animate-glow-pulse: glow-pulse 3s ease-in-out infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes glow-pulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(26, 107, 255, 0.4), 0 4px 12px rgba(0,0,0,0.3); }
+    50% { box-shadow: 0 0 40px rgba(26, 107, 255, 0.7), 0 4px 20px rgba(0,0,0,0.4); }
+  }
+}
+
+:root {
+  /* Let's define the gradients and other custom variables for components to reference */
+  --gradient-hero: linear-gradient(135deg, #060A18 0%, #0B1535 50%, #060A18 100%);
+  --gradient-text-blue: linear-gradient(90deg, #FFFFFF 0%, #5A9FFF 50%, #1A6BFF 100%);
+  --gradient-btn: linear-gradient(135deg, #1A6BFF 0%, #0D4ED8 100%);
+  --gradient-btn-hover: linear-gradient(135deg, #3D8BFF 0%, #1A6BFF 100%);
+  --gradient-cta-band: linear-gradient(90deg, #071EB4 0%, #1A6BFF 50%, #071EB4 100%);
+  --gradient-card-border: linear-gradient(135deg, rgba(26,107,255,0.4), rgba(26,107,255,0.05));
+  
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(26, 107, 255, 0.12);
+  --shadow-btn: 0 4px 20px rgba(26, 107, 255, 0.4), 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-btn-hover: 0 6px 30px rgba(26, 107, 255, 0.6), 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* === BACKGROUND PATTERNS === */
+.grid-bg-overlay {
+  background-image: 
+    linear-gradient(rgba(26, 107, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26, 107, 255, 0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* Noise overlay */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 9999;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* Scroll Progress Bar */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(90deg, #1A6BFF, #5A9FFF);
+  z-index: 9999;
+  transition: width 0.1s linear;
+}
+
+/* Cursor Glow */
+#cursor-glow {
+  position: fixed;
+  pointer-events: none;
+  border-radius: 50%;
+  width: 600px;
+  height: 600px;
+  margin: -300px 0 0 -300px;
+  background: radial-gradient(circle, rgba(26, 107, 255, 0.06) 0%, transparent 70%);
+  z-index: 0;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 0.5s ease;
+}
+
+/* Custom Base resets and configurations */
+html {
+  scroll-behavior: smooth;
+  background-color: #060A18;
+  color: #A8B8D0;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6, button, nav {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Custom transitions and states */
+.card-hover-effect {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.card-hover-effect:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 6px 30px rgba(26, 107, 255, 0.3), 0 2px 12px rgba(0, 0, 0, 0.4);
+  border-color: rgba(26, 107, 255, 0.45);
+}
+
+.gradient-text-blue {
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(90deg, #FFFFFF 0%, #5A9FFF 50%, #1A6BFF 100%);
+}
+
+.text-gradient {
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Scroll reveal class animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Infinite Marquee */
+.marquee-container {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+.marquee-container::before {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0; left: 0; width: 120px; z-index: 2;
+  background: linear-gradient(to right, #0B1228, transparent);
+}
+.marquee-container::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0; right: 0; width: 120px; z-index: 2;
+  background: linear-gradient(to left, #0B1228, transparent);
+}
+
